@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS and DOM Tree Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .panel {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        .tree-node {
+            margin-left: 20px;
+            border-left: 2px dashed #ccc;
+            padding-left: 10px;
+        }
+        .highlight {
+            background-color: #ffeb3b;
+            transition: background-color 0.5s;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Selectors and DOM Tree Demo</h1>
+    <p>This demo illustrates how the browser traverses tree structures to apply CSS rules.</p>
+
+    <div class="container">
+        <!-- DOM Tree Panel -->
+        <div class="panel">
+            <h3>DOM Tree Structure</h3>
+            <div id="dom-tree">
+                &lt;html&gt;
+                <div class="tree-node">
+                    &lt;body&gt;
+                    <div class="tree-node" id="node-header">
+                        &lt;header class="main"&gt;
+                        <div class="tree-node" id="node-h1">&lt;h1&gt;Hello CSS&lt;/h1&gt;</div>
+                    </div>
+                    <div class="tree-node" id="node-content">
+                        &lt;main&gt;
+                        <div class="tree-node" id="node-p">&lt;p&gt;Learning Data Structures &amp; CSS.&lt;/p&gt;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Panel -->
+        <div class="panel">
+            <h3>Apply CSS Rule</h3>
+            <p>Target selector: <code>h1</code></p>
+            <button onclick="applyCSS()">Simulate Browser Selector Match</button>
+            <pre><code>/* CSS Rule */
+h1 {
+    color: #ff5722;
+    background-color: #ffeb3b;
+}</code></pre>
+            <div id="preview" style="margin-top: 20px; padding: 10px; border: 1px solid #ddd;">
+                <h1 id="target-element">Hello CSS</h1>
+                <p>Learning Data Structures &amp; CSS.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulating how browser matches CSS selectors against the DOM tree
+        function applyCSS() {
+            const targetH1 = document.getElementById('target-element');
+            const nodeH1 = document.getElementById('node-h1');
+            
+            // Apply style
+            targetH1.style.color = '#ff5722';
+            targetH1.style.backgroundColor = '#ffeb3b';
+            
+            // Highlight corresponding node in tree representation
+            nodeH1.classList.add('highlight');
+            
+            setTimeout(() => {
+                nodeH1.classList.remove('highlight');
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
